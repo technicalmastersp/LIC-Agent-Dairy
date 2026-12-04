@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
+import { Analytics } from "@vercel/analytics/react";
 import * as Sentry from "@sentry/react";
 import App from "./App.tsx";
 import "./index.css";
@@ -48,5 +49,21 @@ container.innerHTML = "";
 createRoot(container).render(
   <HelmetProvider>
     <App />
+    {/* Vercel Web Analytics — cookieless page-view tracking. SPA route
+        changes are picked up automatically via the History API.
+        beforeSend strips query strings/hashes (e.g. /verify-email?token=…)
+        and masks admin user IDs so tokens and IDs are never sent. */}
+    <Analytics
+      beforeSend={(event) => {
+        const url = new URL(event.url);
+        url.search = "";
+        url.hash = "";
+        url.pathname = url.pathname.replace(
+          /^(\/admin\/(?:users|admins))\/[^/]+$/,
+          "$1/:userId"
+        );
+        return { ...event, url: url.toString() };
+      }}
+    />
   </HelmetProvider>
 );
