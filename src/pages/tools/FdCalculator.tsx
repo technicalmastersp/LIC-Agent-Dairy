@@ -136,6 +136,18 @@ const FdCalculator = () => {
             q: t('tools.whyDoesMyBankShow'),
             a: t('tools.banksMayUseExactDay'),
           },
+          {
+            q: t('tools.whatHappensIfIBreak'),
+            a: t('tools.banksUsuallyAllowEarlyWithdrawal'),
+          },
+          {
+            q: t('tools.howDoesTdsOnFd'),
+            a: t('tools.aBankDeductsTdsWhen'),
+          },
+          {
+            q: t('tools.shouldISplitOneBig'),
+            a: t('tools.splittingALargeDepositInto'),
+          },
         ]}
       />
     </ToolPageLayout>

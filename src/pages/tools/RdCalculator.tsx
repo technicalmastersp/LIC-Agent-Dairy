@@ -109,9 +109,21 @@ const RdCalculator = () => {
             q: t('tools.rdOrSip'),
             a: t('tools.anRdEarnsAFixed'),
           },
-          {
+                    {
             q: t('tools.isRdInterestTaxable'),
             a: t('tools.yesTheInterestIsAdded'),
+          },
+          {
+            q: t('tools.whyDoesAnRdEarn'),
+            a: t('tools.eachInstalmentIsInvestedFor'),
+          },
+          {
+            q: t('tools.canICloseOrBorrow'),
+            a: t('tools.mostBanksLetYouClose'),
+          },
+          {
+            q: t('tools.howLongCanAnRd'),
+            a: t('tools.rdTenuresRunFromA'),
           },
         ]}
       />

@@ -136,5 +136,17 @@
   "maturityValueP1R": "Maturity value = P × (1 + r) ^ t",
   "pTheAmountYouInvest": "P = the amount you invest today",
   "inAnRdYouDeposit": "In an RD you deposit a fixed amount every month. Each instalment earns interest only for the months it stays in the account, so earlier deposits earn more than later ones. Interest is compounded quarterly, and the maturity value is every instalment plus its interest.",
-  "dYourMonthlyDeposit": "D = your monthly deposit"
+  "dYourMonthlyDeposit": "D = your monthly deposit",
+  "whatHappensIfIBreak": "What happens if I break my FD before maturity?",
+  "banksUsuallyAllowEarlyWithdrawal": "Most banks allow premature withdrawal. They usually pay interest at the rate for the period the deposit actually stayed with them, and often deduct a penalty of around 0.5% to 1%. Tax-saver FDs are the exception: they have a 5-year lock-in and cannot be withdrawn early. Rules differ by bank, so check your deposit terms.",
+  "howDoesTdsOnFd": "How does TDS on FD interest work, and what are Form 15G and 15H?",
+  "aBankDeductsTdsWhen": "A bank deducts TDS when the interest it pays you in a year crosses a limit set under the Income Tax Act. That limit can change, so check the current figure. If your total income is below the taxable limit, you can give the bank Form 15G (below 60 years) or Form 15H (senior citizens) to avoid TDS. Any TDS deducted is credited against your tax and shows in your Form 26AS and AIS.",
+  "shouldISplitOneBig": "Should I split one large deposit into several FDs?",
+  "splittingALargeDepositInto": "Often yes. Several smaller FDs with different maturity dates (an FD ladder) let you break only what you need in an emergency instead of the whole deposit, and let you reinvest each one at the rate available then. The trade-off is more deposits to track. Deposit insurance also covers only a limited amount per depositor per bank, so very large sums may be worth spreading across banks.",
+  "whyDoesAnRdEarn": "Why does an RD earn less than an FD of the same total amount?",
+  "eachInstalmentIsInvestedFor": "Each RD instalment earns interest only from the month it is deposited. The first instalment stays for the whole tenure, but the last stays for just one month. An FD holds the full amount from day one, so all of it earns interest for the entire tenure. For example, ₹5,000 a month for 5 years adds up to ₹3,00,000 deposited, but only the first instalment earns for the full 5 years.",
+  "canICloseOrBorrow": "Can I close an RD early or borrow against it?",
+  "mostBanksLetYouClose": "Most banks let you close an RD before maturity, usually paying interest at the rate for the period it actually ran, sometimes less a small penalty. Partial withdrawals are generally not allowed. Many banks also give a loan or overdraft against an RD, which can be cheaper than breaking it. Terms vary, so check with your bank.",
+  "howLongCanAnRd": "How long can an RD run?",
+  "rdTenuresRunFromA": "Bank RD tenures typically run from a few months up to around 10 years, and the options differ by bank. Use the tenure fields above to compare different lengths, then match the result to the plans your bank actually offers."
 }
