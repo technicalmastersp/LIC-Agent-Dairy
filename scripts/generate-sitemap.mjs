@@ -27,12 +27,10 @@ function escapeXml(value) {
 }
 
 async function generateSitemap() {
-  const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-
-  const urlEntries = PUBLIC_ROUTES.map(({ path: routePath, changefreq, priority }) => `
+  const urlEntries = PUBLIC_ROUTES.map(({ path: routePath, lastmod, changefreq, priority }) => `
   <url>
-    <loc>${escapeXml(BASE_URL + routePath)}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${escapeXml(BASE_URL + routePath)}</loc>${lastmod ? `
+    <lastmod>${lastmod}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority.toFixed(1)}</priority>
   </url>`).join("");
@@ -43,7 +41,7 @@ async function generateSitemap() {
 `;
 
   await fs.writeFile(OUT_FILE, xml, "utf8");
-  console.log(`[sitemap] Wrote ${PUBLIC_ROUTES.length} URLs → ${path.relative(process.cwd(), OUT_FILE)} (lastmod ${today})`);
+  console.log(`[sitemap] Wrote ${PUBLIC_ROUTES.length} URLs → ${path.relative(process.cwd(), OUT_FILE)}`);
 }
 
 generateSitemap().catch((err) => {
