@@ -154,6 +154,9 @@ export const SENSITIVE_FIELDS = {
       "pages/admin/AdminSupportTickets.tsx",
       "pages/admin/AdminUserDetail.tsx",
       "pages/admin/AdminUsers.tsx",
+      "pages/admin/emails/EmailLogsTab.tsx",
+      "pages/admin/emails/EmailManualTab.tsx",
+      "pages/admin/emails/EmailPitchTab.tsx",
     ],
   },
   address: {
