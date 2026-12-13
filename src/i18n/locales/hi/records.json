@@ -332,5 +332,8 @@
   "featureUnavailable": "सुविधा उपलब्ध नहीं",
   "couldnTSaveYourChoice": "आपकी पसंद सेव नहीं हो सकी",
   "hidingSensitiveDataIsCurrently": "संवेदनशील डेटा छिपाना फ़िलहाल बंद है।",
-  "pleaseCheckYourConnection": "कृपया अपना कनेक्शन जाँचें और फिर कोशिश करें।"
+  "pleaseCheckYourConnection": "कृपया अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+  "fieldTypeNumber": "संख्या",
+  "fieldTypeLongText": "लंबा टेक्स्ट",
+  "fieldTypeDropdown": "ड्रॉपडाउन"
 }

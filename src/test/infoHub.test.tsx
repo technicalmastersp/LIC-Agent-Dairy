@@ -178,11 +178,38 @@ describe("Info Hub page", () => {
     ld.hasPart.forEach((a) => { expect(a["@type"]).toBe("Article"); expect(a.dateModified).toBe(HUB_REVIEWED); expect(a.citation.length).toBeGreaterThan(0); });
   });
 
-  it("in Hindi the interface labels are Hindi and the verified text falls back to English", async () => {
+  it("in Hindi the interface labels, glossary entries and articles are all in Hindi", async () => {
     localStorage.setItem("language", "hi");
     renderHub();
     await screen.findByText((hi as Record<string, string>).inDepthArticles, { selector: "h2" });
-    expect(document.getElementById("term-moratorium-period")!.textContent).toContain("60 continuous months");
+    const card = document.getElementById("term-moratorium-period")!;
+    expect(card.textContent).toContain((hi as Record<string, string>).glossaryMoratoriumPeriod);
+    expect(card.textContent).toContain((hi as Record<string, string>).ffMoratoriumPeriod);
+    expect(card.textContent).not.toContain("60 continuous months");
+    // the English headword stays, so anchors, related links and English search keep working
+    expect(card.querySelector("h3")!.textContent).toBe("Moratorium Period");
+    // acronym cards show the Hindi name with the official English expansion in brackets
+    expect(document.getElementById("term-doc")!.textContent).toContain("(Date of Commencement)");
     await act(async () => {});
+  });
+});
+
+describe("Hindi translation completeness", () => {
+  const norm = (v: string) => [...v.matchAll(/\d[\d,.]*/g)].map((m) => m[0].replace(/[.,]+$/, "")).sort().join("|");
+  const keys = Object.keys(en).filter((k) => /^(glossary|article|ff)/.test(k));
+
+  it("translates every glossary, article and full-form key", () => {
+    expect(keys.length).toBeGreaterThan(300);
+    keys.forEach((k) => expect((hi as Record<string, string>)[k], k).toBeTruthy());
+  });
+
+  it("keeps every figure, rupee amount and percentage exactly as in English", () => {
+    // "—" means the English card shows no sub-heading; the Hindi name is extra, so there is nothing to compare.
+    keys.filter((k) => (en as Record<string, string>)[k] !== "—").forEach((k) => {
+      const e = (en as Record<string, string>)[k];
+      const h = (hi as Record<string, string>)[k];
+      expect(norm(h), k).toBe(norm(e));
+      expect((h.match(/[₹%]/g) ?? []).length, k).toBe((e.match(/[₹%]/g) ?? []).length);
+    });
   });
 });

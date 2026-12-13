@@ -12,10 +12,10 @@ import type { TFunction } from "@/types/i18n.types";
 import { useMemo } from "react";
 const buildFieldTypeLabels = (t: TFunction): Record<InsuranceFieldType, string> => ({
   text: t('records.shortText'),
-  number: "Number",
-  date: "Date",
-  textarea: "Long text",
-  select: "Dropdown",
+  number: t('records.fieldTypeNumber'),
+  date: t('records.date'),
+  textarea: t('records.fieldTypeLongText'),
+  select: t('records.fieldTypeDropdown'),
 });
 
 const makeKey = (label: string, index: number) =>

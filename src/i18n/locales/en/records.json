@@ -332,5 +332,8 @@
   "featureUnavailable": "Feature unavailable",
   "couldnTSaveYourChoice": "Couldn't save your choice",
   "hidingSensitiveDataIsCurrently": "Hiding sensitive data is currently turned off.",
-  "pleaseCheckYourConnection": "Please check your connection and try again."
+  "pleaseCheckYourConnection": "Please check your connection and try again.",
+  "fieldTypeNumber": "Number",
+  "fieldTypeLongText": "Long text",
+  "fieldTypeDropdown": "Dropdown"
 }
