@@ -12,7 +12,7 @@ export const PUBLIC_ROUTES = [
   { path: "/",                                    lastmod: "2026-10-20", changefreq: "weekly",  priority: 1.0 },
   { path: "/about",                               lastmod: "2026-10-20", changefreq: "monthly", priority: 0.7 },
   { path: "/our-plans",                           lastmod: "2026-10-20", changefreq: "monthly", priority: 0.8 },
-  { path: "/policy-niketan-info-hub",             lastmod: "2026-10-20", changefreq: "weekly",  priority: 0.8 },
+  { path: "/policy-niketan-info-hub",             lastmod: "2026-12-12", changefreq: "weekly",  priority: 0.8 },
   { path: "/help-support",                        lastmod: "2026-10-20", changefreq: "monthly", priority: 0.6 },
   { path: "/tools",                               lastmod: "2026-10-20", changefreq: "monthly", priority: 0.7 },
   { path: "/tools/age-calculator",                lastmod: "2026-10-20", changefreq: "monthly", priority: 0.6 },
