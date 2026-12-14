@@ -19,6 +19,7 @@ export const PERMISSION_DEFS: PermissionDef[] = [
   { key: "can_manage_call_requests", label: "Manage call requests", desc: "See callers' mobile numbers and reasons, and mark call-back requests as called, no answer or closed", risk: "medium" },
   { key: "can_view_revenue", label: "View revenue", desc: "See financial reports — income, expenses, profit/loss", risk: "high" },
   { key: "can_manage_expenses", label: "Manage expenses & refunds", desc: "Log expenses, edit/delete entries, process payment refunds", risk: "critical" },
+  { key: "can_manage_emails", label: "Manage emails", desc: "Run and pause automated emails, send manual emails to users and admins, pitch to customers, and read the email log. Settings, schedules and templates stay superadmin-only", risk: "high" },
   { key: "can_view_sensitive_data", label: "View sensitive data", desc: "Decrypt Aadhaar, PAN, and bank/UPI details when viewing a user — without it, these show as encrypted", risk: "critical" },
 ];
 

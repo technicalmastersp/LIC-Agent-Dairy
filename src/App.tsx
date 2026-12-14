@@ -71,6 +71,7 @@ const AdminSupportTickets = lazy(() => import("./pages/admin/AdminSupportTickets
 const AdminSuggestions = lazy(() => import("./pages/admin/AdminSuggestions"));
 const AdminCallRequests = lazy(() => import("./pages/admin/AdminCallRequests"));
 const AdminRevenue = lazy(() => import("./pages/admin/AdminRevenue"));
+const AdminEmails = lazy(() => import("./pages/admin/AdminEmails"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 
 const queryClient = new QueryClient();
@@ -158,6 +159,7 @@ const App = () => (
                   <Route path="/admin/call-requests" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminCallRequests /></ProtectedRoute>} />
                   <Route path="/admin/suggestions" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminSuggestions /></ProtectedRoute>} />
                   <Route path="/admin/revenue" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminRevenue /></ProtectedRoute>} />
+                  <Route path="/admin/emails" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminEmails /></ProtectedRoute>} />
 
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
