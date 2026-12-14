@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { Link } from "@/i18n/router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   FileText,
@@ -65,7 +66,8 @@ const TermsOfService = () => {
       />
       <Navigation />
 
-      <main className="flex-1">
+      {/* This page is English-only: lang="en" keeps screen readers and browser translation correct under a /hi/ URL. */}
+      <main className="flex-1" lang="en">
         <section className="bg-gradient-to-br from-form-header via-form-header to-form-subheader text-primary-foreground">
           <div className="container mx-auto px-4 py-12 md:py-16">
             <div className="max-w-3xl mx-auto text-center">
@@ -114,9 +116,9 @@ const TermsOfService = () => {
                   By creating an account, clicking to accept, or otherwise accessing or
                   using the Platform, you affirmatively acknowledge that you have read,
                   understood, and agree to be bound by these Terms and by our{" "}
-                  <a href="/privacy-policy" className="text-primary hover:underline">
+                  <Link to="/privacy-policy" className="text-primary hover:underline">
                     Privacy Policy
-                  </a>
+                  </Link>
                   , which is incorporated herein by reference. If you do not agree to
                   these Terms in their entirety, you must not access or use the Platform.
                 </p>
@@ -205,16 +207,16 @@ const TermsOfService = () => {
                   Access to certain Platform features is contingent on an active paid
                   Subscription. Current plan durations, pricing, and included features are
                   published on the{" "}
-                  <a href="/our-plans" className="text-primary hover:underline">
+                  <Link to="/our-plans" className="text-primary hover:underline">
                     Our Plans
-                  </a>{" "}
+                  </Link>{" "}
                   page and are subject to change prospectively at our discretion; any
                   change will not affect a Subscription already purchased for its then-current term.
                 </p>
                 <ul className="list-disc list-inside space-y-1">
                   <li>All payments are processed through Razorpay, a third-party payment gateway; we do not receive or store your full payment card, UPI, or net-banking credentials.</li>
                   <li>Fees are billed in advance for the applicable Subscription period. Each Subscription is a one-time payment and does not renew automatically. Fees are non-refundable except as set out in our{" "}
-                    <a href="/refund-policy" className="text-primary hover:underline">Cancellation &amp; Refund Policy</a>{" "}
+                    <Link to="/refund-policy" className="text-primary hover:underline">Cancellation &amp; Refund Policy</Link>{" "}
                     or where required by law.</li>
                   <li>If your Subscription expires or is cancelled, your Account is downgraded to read-only access to existing records; creating, editing, or deleting records requires an active Subscription.</li>
                   {REFERRAL_PROGRAM_ENABLED && (
@@ -463,13 +465,13 @@ const TermsOfService = () => {
                     {siteConfig.supportEmail}
                   </a>
                   , or through the{" "}
-                  <a href="/help-support" className="text-primary hover:underline">
+                  <Link to="/help-support" className="text-primary hover:underline">
                     Help &amp; Support
-                  </a>{" "}
+                  </Link>{" "}
                   page. If you would rather speak to us, you can{" "}
-                  <a href="/help-support#request-call" className="text-primary hover:underline">
+                  <Link to="/help-support#request-call" className="text-primary hover:underline">
                     request a call back
-                  </a>
+                  </Link>
                   ; we do not publish a direct phone number and place calls only during business hours.
                 </p>
               </Section>

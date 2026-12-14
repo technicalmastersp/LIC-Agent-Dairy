@@ -11,6 +11,7 @@ import type { Session } from "@/types/pages/SessionManagement.types";
 import { formatISTDateTime as fmt } from "@/utils/dateFormat";
 import { useLanguage } from "@/hooks/useLanguage";
 import Trans from "@/components/Trans";
+import { Link } from "@/i18n/router";
 // (date formatting now imported from dateFormat.ts as `fmt`)
 
 const SessionManagement = () => {
@@ -145,7 +146,7 @@ const SessionManagement = () => {
           </Card>
 
           <p className="text-xs text-muted-foreground">
-            <Trans i18nKey="auth.donTRecognizeADevice" components={{ link: <a href="/profile" className="text-primary hover:underline" /> }} />
+            <Trans i18nKey="auth.donTRecognizeADevice" components={{ link: <Link to="/profile" className="text-primary hover:underline" /> }} />
           </p>
         </div>
       </main>

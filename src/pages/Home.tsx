@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { TFunction } from "@/types/i18n.types";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/i18n/router";
 import { Button }     from "@/components/ui/button";
 import { Badge }      from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

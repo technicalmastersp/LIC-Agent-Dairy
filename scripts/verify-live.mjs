@@ -69,9 +69,21 @@ function checkPage(route, html) {
   // 2. head tags
   if (/twitter:site[^>]*(yourhandle|@dev)/i.test(html)) fails.push("placeholder twitter:site (@yourhandle)");
   const canon = [...html.matchAll(/<link[^>]+rel="canonical"[^>]*>/gi)].map((m) => (m[0].match(/href="([^"]*)"/) || [])[1]);
-  const wantCanon = route === "/" ? `${PROD}/` : `${PROD}${route}`;
+  // Hindi home is "/hi/" (trailing slash); the sitemap-derived route arrives without it.
+  // Legal pages are English-only: under /hi/ their canonical is the English original.
+  const hiMatch = route.match(/^\/hi(\/.*)?$/);
+  const agnostic = hiMatch ? hiMatch[1] || "/" : route;
+  const englishOnly = ["/privacy-policy", "/terms-of-service", "/refund-policy"].includes(agnostic);
+  const wantCanon = englishOnly ? `${PROD}${agnostic}` : hiMatch ? `${PROD}/hi${agnostic === "/" ? "/" : agnostic}` : route === "/" ? `${PROD}/` : `${PROD}${route}`;
   if (canon.length !== 1) fails.push(`${canon.length} canonical tags (want exactly 1)`);
   else if (canon[0] !== wantCanon) fails.push(`canonical is ${canon[0]}, want ${wantCanon}`);
+  // hreflang cluster: en + hi + x-default on every page that exists in both languages.
+  if (!englishOnly) {
+    const alts = [...html.matchAll(/<link[^>]+rel="alternate"[^>]*hreflang="([^"]+)"[^>]*>/gi)].map((m) => m[1]).sort().join(",");
+    if (alts !== "en,hi,x-default") fails.push(`hreflang alternates are "${alts}", want "en,hi,x-default"`);
+  }
+  const htmlLang = (html.match(/<html[^>]*\slang="([^"]+)"/i) || [])[1];
+  if (htmlLang !== (hiMatch ? "hi" : "en")) fails.push(`<html lang="${htmlLang}"> does not match the URL's language`);
   const desc = (html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i) || [])[1];
   const ogDesc = (html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]*)"/i) || [])[1];
   if (desc && ogDesc && desc !== ogDesc) fails.push("meta description is the generic site-wide text, not this page's own");

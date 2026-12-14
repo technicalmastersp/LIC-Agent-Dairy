@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/i18n/router";
 import { useEffect, useState, type ReactNode, useMemo } from "react";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -214,7 +214,8 @@ const Landing = () => {
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": t('landing.organization'),
+              // schema.org type names are an enumerated vocabulary — never translate them (Hindi used to emit "संगठन").
+              "@type": "Organization",
               "@id": `${siteConfig.productionUrl}/#organization`,
               name: siteConfig.companyName,
               url: siteConfig.productionUrl,

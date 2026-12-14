@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "@/i18n/router";
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
 import {
   Home, Plus, Table, LogOut, User, Menu, X,

@@ -1,6 +1,11 @@
 import axios from "axios";
 import * as Sentry from "@sentry/react";
 import { toastEmitter } from "../utils/toastEmitter";
+import { getCurrentLanguage, localizePath, stripLanguagePrefix } from "../src/i18n/routing";
+
+// Hard redirects (window.location.href) leave the SPA, so the router's language-aware links can't
+// help here: keep the visitor in the language of the page they are on ("/hi/login", not "/login").
+const toLocalized = (path) => localizePath(path, getCurrentLanguage());
 
 const apiClient = axios.create({
   // Same-origin path, not the Onrender URL directly. vercel.json rewrites
@@ -31,10 +36,11 @@ const apiClient = axios.create({
 // notification copy, emails) be localized later without another frontend release.
 apiClient.interceptors.request.use((config) => {
   try {
-    const lang = localStorage.getItem("language");
+    // The language of the page being viewed (URL prefix first, then the saved preference).
+    const lang = getCurrentLanguage();
     if (lang) config.headers["Accept-Language"] = lang;
   } catch {
-    /* storage unavailable — send no preference */
+    /* no window / storage unavailable — send no preference */
   }
   return config;
 });
@@ -103,7 +109,7 @@ apiClient.interceptors.response.use(
         // Clear everything and redirect with a message
         clearServerSession();
         clearAuthStorage();
-        window.location.href = "/login?reason=session_ended";
+        window.location.href = toLocalized("/login?reason=session_ended");
         return Promise.reject(error);
       }
       
@@ -114,7 +120,7 @@ apiClient.interceptors.response.use(
       });
       clearServerSession();
       clearAuthStorage();
-      window.location.href = "/login";
+      window.location.href = toLocalized("/login");
       return Promise.reject(error);
     }
 
@@ -126,13 +132,13 @@ apiClient.interceptors.response.use(
       // re-trigger this same redirect on arrival, reloading the page, which
       // fires the same request again — an infinite reload loop instead of
       // the single, expected "go renew your plan" redirect.
-      const onOurPlans = window.location.pathname.startsWith("/our-plans");
+      const onOurPlans = stripLanguagePrefix(window.location.pathname).startsWith("/our-plans");
       if (!onOurPlans && (code === "SUBSCRIPTION_EXPIRED" || code === "SUBSCRIPTION_INACTIVE")) {
-        window.location.href = "/our-plans?reason=expired";
+        window.location.href = toLocalized("/our-plans?reason=expired");
         return Promise.reject(error);
       }
       if (!onOurPlans && code === "NO_SUBSCRIPTION") {
-        window.location.href = "/our-plans?reason=no-plan";
+        window.location.href = toLocalized("/our-plans?reason=no-plan");
         return Promise.reject(error);
       }
       // Other 403s — show toast

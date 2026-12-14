@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { TranslationKey } from "@/types/i18n.types";
 import axios from "axios";
-import { useNavigate, Link }            from "react-router-dom";
+import { useNavigate, Link } from "@/i18n/router";
 import Navigation                        from "@/components/Navigation";
 import Footer                            from "@/components/Footer";
 import { useLanguage }                   from "@/hooks/useLanguage";

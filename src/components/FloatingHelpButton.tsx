@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/i18n/router";
 import { LifeBuoy } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 

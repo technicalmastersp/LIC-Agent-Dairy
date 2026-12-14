@@ -1,14 +1,15 @@
 import { ReactNode } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/i18n/router";
 import { ChevronRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import siteConfig from "@/config/siteConfig";
 import type { ToolPageLayoutProps } from "@/types/pages/tools/ToolPageLayout.types";
 import { useLanguage } from "@/hooks/useLanguage";
+import { absoluteUrl } from "@/i18n/routing";
 const ToolPageLayout = ({ icon: Icon, title, description, children, accent }: ToolPageLayoutProps) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const iconBg = accent ? `bg-${accent}-100 text-${accent}-700` : "bg-primary/10 text-primary";
   const { pathname } = useLocation();
 
@@ -21,7 +22,8 @@ const ToolPageLayout = ({ icon: Icon, title, description, children, accent }: To
     "@type": "WebApplication",
     name: title,
     description,
-    url: `${siteConfig.productionUrl}${pathname}`,
+    url: absoluteUrl(pathname, language, siteConfig.productionUrl),
+    inLanguage: language,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,

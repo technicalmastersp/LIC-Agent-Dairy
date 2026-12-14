@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { Link, useNavigate } from "@/i18n/router";
 import { useForm, Controller } from "react-hook-form";
 import { i18nZodResolver as zodResolver } from "@/i18n/zodResolver";
 import axios from "axios";

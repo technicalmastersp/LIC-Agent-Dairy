@@ -1,3 +1,4 @@
+import { absoluteUrl } from "@/i18n/routing";
 import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -222,20 +223,21 @@ const LicInfoHub: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
     name: "Policy Niketan Info Hub — Insurance Abbreviations & Terms Glossary",
+    inLanguage: language,
     description: t('hub.glossaryOfInsuranceAbbreviationsInternal'),
     hasDefinedTerm: SECTION_KEYS.flatMap((k) => data[k]).map(item => ({
       "@type": "DefinedTerm",
       name: item.abbreviation,
       alternateName: item.full_form !== "—" ? item.full_form : undefined,
       description: item.description || undefined,
-      url: `${siteConfig.productionUrl}/policy-niketan-info-hub#${termAnchor(item.id ?? slugify(item.abbreviation))}`,
+      url: absoluteUrl(`/policy-niketan-info-hub#${termAnchor(item.id ?? slugify(item.abbreviation))}`, language, siteConfig.productionUrl),
     })),
     // In-depth articles, each with its review date and the documents it cites.
     hasPart: articles.map((a) => ({
       "@type": "Article",
       headline: a.title,
       description: a.summary,
-      url: `${siteConfig.productionUrl}/policy-niketan-info-hub#article-${a.id}`,
+      url: absoluteUrl(`/policy-niketan-info-hub#article-${a.id}`, language, siteConfig.productionUrl),
       inLanguage: language,
       dateModified: a.reviewed,
       publisher: { "@type": "Organization", name: siteConfig.title },

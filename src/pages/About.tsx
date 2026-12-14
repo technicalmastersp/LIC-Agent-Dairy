@@ -2,7 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import SEO from "@/components/SEO";
 import { SITE_STATS, SOCIAL_PROOF_STATS } from "@/config/siteStats";
 import {
