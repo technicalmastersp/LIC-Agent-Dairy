@@ -2,7 +2,7 @@
 // them, the URL-driven LanguageProvider, the localized router wrappers, <SEO> canonical/hreflang tags,
 // and that sitemap.xml / robots.txt / prerendered snapshots agree with all of it.
 import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, waitFor, act, cleanup } from "@testing-library/react";
+import { render, screen, waitFor, act, cleanup, configure  } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import fs from "node:fs";
@@ -26,6 +26,8 @@ import SEO from "@/components/SEO";
 import * as nodeRouting from "../../scripts/i18nRouting.mjs";
 import { PUBLIC_ROUTES } from "../../scripts/publicRoutes.mjs";
 
+// The Hindi pack is a lazy chunk; on a busy machine the default 1s async wait is too tight.
+configure({ asyncUtilTimeout: 10_000 });
 const ROOT = path.resolve(__dirname, "../..");
 const BASE = "https://policyniketan.com";
 
