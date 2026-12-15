@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -52,7 +52,8 @@ const RefundPolicy = () => {
       />
       <Navigation />
 
-      <main className="flex-1">
+      {/* This page is English-only: lang="en" keeps screen readers and browser translation correct under a /hi/ URL. */}
+      <main className="flex-1" lang="en">
         <section className="bg-gradient-to-br from-form-header via-form-header to-form-subheader text-primary-foreground">
           <div className="container mx-auto px-4 py-12 md:py-16">
             <div className="max-w-3xl mx-auto text-center">

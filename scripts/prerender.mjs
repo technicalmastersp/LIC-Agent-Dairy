@@ -38,6 +38,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PUBLIC_ROUTES } from "./publicRoutes.mjs";
 import { extractSnapshot, validateSnapshot } from "./snapshotExtract.mjs";
+import { LANGUAGE_CODES, routeLanguages, routePathFor, snapshotFileName } from "./i18nRouting.mjs";
 
 const PRODUCTION_URL = "https://policyniketan.com"; // must equal siteConfig.productionUrl
 
@@ -50,7 +51,21 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 // Mirrors public/sitemap.xml and robots.txt's Allow list exactly.
 // Sourced from scripts/publicRoutes.mjs — the same list generate-sitemap.mjs
 // writes into public/sitemap.xml.
-const ROUTES = PUBLIC_ROUTES.map((r) => r.path);
+//
+// Every route is rendered once per language it is published in (see `languages` in
+// publicRoutes.mjs): English at "/about", Hindi at "/hi/about", Hindi home at "/hi/".
+//   npm run prerender:generate                 all languages (wipes prerendered/ first)
+//   npm run prerender:generate -- --lang=hi    only Hindi; other languages' snapshots are left untouched
+const langArg = process.argv.find((a) => a.startsWith("--lang="))?.slice("--lang=".length);
+if (langArg && !LANGUAGE_CODES.includes(langArg)) {
+  console.error(`Unknown --lang=${langArg}. Registered languages: ${LANGUAGE_CODES.join(", ")}`);
+  process.exit(1);
+}
+const ROUTES = PUBLIC_ROUTES.flatMap((r) =>
+  routeLanguages(r)
+    .filter((lang) => !langArg || lang === langArg)
+    .map((lang) => routePathFor(r, lang))
+);
 
 const MIME_TYPES = {
   ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
@@ -134,7 +149,7 @@ async function prerenderRoute(browser, route) {
       return;
     }
 
-    const outPath = route === "/" ? "home" : route.replace(/^\//, "").replace(/\//g, "__");
+    const outPath = snapshotFileName(route);
     await fs.mkdir(OUT_DIR, { recursive: true });
     delete snapshot.toastCount; // diagnostic only — not part of the stored snapshot
     await fs.writeFile(path.join(OUT_DIR, `${outPath}.json`), JSON.stringify({ route, ...snapshot }, null, 2), "utf-8");
@@ -153,8 +168,9 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`Prerendering ${ROUTES.length} public routes → ${path.relative(process.cwd(), OUT_DIR)}/`);
-  await fs.rm(OUT_DIR, { recursive: true, force: true });
+  console.log(`Prerendering ${ROUTES.length} public URLs${langArg ? ` (${langArg} only)` : ""} → ${path.relative(process.cwd(), OUT_DIR)}/`);
+  // A single-language run must not delete the other languages' committed snapshots.
+  if (!langArg) await fs.rm(OUT_DIR, { recursive: true, force: true });
   const server = await startStaticServer();
   // Uses the Edge browser that's already installed on every Windows machine
   // instead of Playwright's own bundled Chromium — avoids downloading
@@ -164,7 +180,13 @@ async function main() {
   // your Playwright install, just that download couldn't reach its host).
   // If you'd rather use Chrome instead, change "msedge" to "chrome" below
   // (works the same way, as long as Chrome is installed).
-  const browser = await chromium.launch({ channel: "msedge", args: ["--no-sandbox"] });
+  // PRERENDER_CHROMIUM_PATH: optional path to any Chromium/Chrome binary (Linux CI, containers).
+  // Unset = the Edge channel described above, exactly as before.
+  const browser = await chromium.launch(
+    process.env.PRERENDER_CHROMIUM_PATH
+      ? { executablePath: process.env.PRERENDER_CHROMIUM_PATH, args: ["--no-sandbox"] }
+      : { channel: "msedge", args: ["--no-sandbox"] }
+  );
 
   try {
     for (const route of ROUTES) {

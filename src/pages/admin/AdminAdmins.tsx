@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate }  from "react-router-dom";
+import { useNavigate } from "@/i18n/router";
 import AdminLayout      from "./AdminLayout";
 import { Button }       from "@/components/ui/button";
 import { Input }        from "@/components/ui/input";

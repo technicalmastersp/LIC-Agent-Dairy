@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "@/i18n/router";
 import { getCurrentUser } from "@/utils/auth";
 import ThemeToggle from "@/components/ThemeToggle";
 import NotificationBell from "@/components/NotificationBell";
@@ -23,6 +23,7 @@ import {
   LifeBuoy,
   IndianRupee,
   PhoneCall,
+  Mail,
 } from "lucide-react";
 
 // Nav items with required permission
@@ -93,6 +94,13 @@ const NAV = [
     icon: IndianRupee,
     roles: ["admin", "superadmin"],
     permission: "can_view_revenue",
+  },
+  {
+    path: "/admin/emails",
+    label: "Emails",
+    icon: Mail,
+    roles: ["admin", "superadmin"],
+    permission: "can_manage_emails",
   },
 ];
 

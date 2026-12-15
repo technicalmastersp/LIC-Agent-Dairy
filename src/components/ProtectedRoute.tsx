@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "@/i18n/router";
 import { getCurrentUser, isAuthenticated } from "@/utils/auth";
 import type { ProtectedRouteProps } from "@/types/components/ProtectedRoute.types";
 /**

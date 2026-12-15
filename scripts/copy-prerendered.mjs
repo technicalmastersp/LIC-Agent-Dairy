@@ -25,10 +25,21 @@ import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PUBLIC_ROUTES } from "./publicRoutes.mjs";
+import { DEFAULT_LANGUAGE, hreflangAlternates, languageOfPath } from "./i18nRouting.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SRC_DIR  = path.resolve(__dirname, "../prerendered");
 const DIST_DIR = path.resolve(__dirname, "../dist");
+const PRODUCTION_URL = "https://policyniketan.com"; // must equal siteConfig.productionUrl
+
+// Language-agnostic route ("/hi/about" -> "/about") so it can be looked up in PUBLIC_ROUTES.
+const languageAgnosticRoute = (route) => {
+  const lang = languageOfPath(route);
+  if (lang === DEFAULT_LANGUAGE) return route;
+  const rest = route.slice(lang.length + 1);
+  return rest === "" || rest === "/" ? "/" : rest;
+};
 
 function mergeSnapshotIntoTemplate(templateHtml, snapshot) {
   const dom = new JSDOM(templateHtml);
@@ -77,6 +88,24 @@ function mergeSnapshotIntoTemplate(templateHtml, snapshot) {
     script.setAttribute("type", "application/ld+json");
     script.textContent = json;
     document.head.appendChild(script);
+  }
+
+  // <html lang/dir> for the page's own language, so crawlers and screen readers get it from the first
+  // byte rather than after JS runs (the shell is lang="en").
+  const pageLanguage = languageOfPath(snapshot.route);
+  document.documentElement.setAttribute("lang", pageLanguage);
+
+  // hreflang cluster. Deterministic from the route registry (never from a per-page render), so every
+  // page in a cluster lists exactly the same alternates — and snapshots captured before this existed
+  // need no regeneration. Re-running against the same dist/ replaces rather than duplicates.
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  const entry = PUBLIC_ROUTES.find((r) => r.path === languageAgnosticRoute(snapshot.route));
+  for (const { hreflang, href } of entry ? hreflangAlternates(entry, PRODUCTION_URL) : []) {
+    const link = document.createElement("link");
+    link.setAttribute("rel", "alternate");
+    link.setAttribute("hreflang", hreflang);
+    link.setAttribute("href", href);
+    document.head.appendChild(link);
   }
 
   const root = document.getElementById("root");

@@ -29,6 +29,21 @@
       "has": [{ "type": "host", "value": "www.policyniketan.com" }],
       "destination": "https://policyniketan.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/lic-info-hub",
+      "destination": "/policy-niketan-info-hub",
+      "permanent": true
     }
   ],
   "rewrites": [

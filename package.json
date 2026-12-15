@@ -18,7 +18,11 @@
     "prepare": "husky",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "i18n:sync": "node scripts/i18n.mjs sync",
+    "i18n:check": "node scripts/i18n.mjs check",
+    "i18n:add": "node scripts/i18n.mjs add",
+    "i18n:audit": "node scripts/i18n.mjs audit"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -51,6 +55,7 @@
     "@radix-ui/react-tooltip": "^1.2.7",
     "@sentry/react": "^10.70.0",
     "@tanstack/react-query": "^5.83.0",
+    "@vercel/analytics": "^2.0.1",
     "axios": "^1.12.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

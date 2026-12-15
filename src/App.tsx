@@ -4,7 +4,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Route } from "react-router-dom";
+// Language-aware Routes/Navigate: the route table below is written once, with plain paths, and serves
+// every language ("/about" and "/hi/about" are the same route) — see src/i18n/router.tsx.
+import { LocalizedRoutes, Navigate } from "@/i18n/router";
 import { REFERRAL_PROGRAM_ENABLED } from "@/config/featureFlags";
 import { LanguageProvider } from "@/hooks/useLanguage";
 import { SensitiveMaskProvider } from "@/hooks/useSensitiveMask";
@@ -71,6 +74,7 @@ const AdminSupportTickets = lazy(() => import("./pages/admin/AdminSupportTickets
 const AdminSuggestions = lazy(() => import("./pages/admin/AdminSuggestions"));
 const AdminCallRequests = lazy(() => import("./pages/admin/AdminCallRequests"));
 const AdminRevenue = lazy(() => import("./pages/admin/AdminRevenue"));
+const AdminEmails = lazy(() => import("./pages/admin/AdminEmails"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 
 const queryClient = new QueryClient();
@@ -87,13 +91,15 @@ const App = () => (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        {/* BrowserRouter sits ABOVE LanguageProvider: the language of a page is decided by its URL
+            ("/hi/…" is Hindi, everything else English), so the provider must be able to read it. */}
+        <BrowserRouter>
         <LanguageProvider>
         <SensitiveMaskProvider>
           <Toaster />
           <Sonner />
           <GlobalToastListener />
           <OfflineBanner />
-          <BrowserRouter>
             <ScrollToTop />
             <FloatingHelpButton />
             {/* A second, more granular boundary around just the routed page
@@ -102,7 +108,7 @@ const App = () => (
                 stays mounted and usable instead of the whole app unmounting. */}
             <ErrorBoundary>
               <Suspense fallback={<PageLoader />}>
-                <Routes>
+                <LocalizedRoutes>
                   <Route path="/login" element={<Login />} />
                   <Route path="/signup" element={<SignUp />} />
                   <Route path="/" element={<Landing />} />
@@ -158,15 +164,16 @@ const App = () => (
                   <Route path="/admin/call-requests" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminCallRequests /></ProtectedRoute>} />
                   <Route path="/admin/suggestions" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminSuggestions /></ProtectedRoute>} />
                   <Route path="/admin/revenue" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminRevenue /></ProtectedRoute>} />
+                  <Route path="/admin/emails" element={<ProtectedRoute roles={["admin", "superadmin"]}><AdminEmails /></ProtectedRoute>} />
 
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
-                </Routes>
+                </LocalizedRoutes>
               </Suspense>
             </ErrorBoundary>
-          </BrowserRouter>
         </SensitiveMaskProvider>
         </LanguageProvider>
+        </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
     </ThemeProvider>

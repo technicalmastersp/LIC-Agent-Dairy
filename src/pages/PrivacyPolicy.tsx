@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { Link } from "@/i18n/router";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ShieldCheck,
@@ -60,7 +61,8 @@ const PrivacyPolicy = () => {
       />
       <Navigation />
 
-      <main className="flex-1">
+      {/* This page is English-only: lang="en" keeps screen readers and browser translation correct under a /hi/ URL. */}
+      <main className="flex-1" lang="en">
         <section className="bg-gradient-to-br from-form-header via-form-header to-form-subheader text-primary-foreground">
           <div className="container mx-auto px-4 py-12 md:py-16">
             <div className="max-w-3xl mx-auto text-center">
@@ -370,13 +372,13 @@ const PrivacyPolicy = () => {
                     {siteConfig.supportEmail}
                   </a>
                   , or through the{" "}
-                  <a href="/help-support" className="text-primary hover:underline">
+                  <Link to="/help-support" className="text-primary hover:underline">
                     Help &amp; Support
-                  </a>{" "}
+                  </Link>{" "}
                   page. You can also{" "}
-                  <a href="/help-support#request-call" className="text-primary hover:underline">
+                  <Link to="/help-support#request-call" className="text-primary hover:underline">
                     request a call back
-                  </a>
+                  </Link>
                   ; the name, mobile number, topic and reason you enter are used only to return your call and handle your request, and are visible only to authorised members of our support team.
                 </p>
               </Section>
