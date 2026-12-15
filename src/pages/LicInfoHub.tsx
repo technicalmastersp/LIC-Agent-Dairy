@@ -1,61 +1,68 @@
+import { absoluteUrl } from "@/i18n/routing";
 import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Input } from '@/components/ui/input';
-import { BookOpenText, Search, X } from 'lucide-react';
+import { BookOpenText, Info, Search, X } from 'lucide-react';
 import SEO from '@/components/SEO';
 import type { AbbreviationItem, InsuranceAbbreviationsData } from "@/types/pages/LicInfoHub.types";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { TFunction } from "@/types/i18n.types";
+import siteConfig from "@/config/siteConfig";
+import { buildArticles, buildGlossarySections } from "@/config/infoHubContent";
+import { HUB_SOURCES } from "@/config/infoHubSources";
+import HubArticles from "@/components/infohub/HubArticles";
+import HubTermFooter from "@/components/infohub/HubTermFooter";
+import { slugify, termAnchor } from "@/components/infohub/hubUtils";
 const buildData = (t: TFunction): InsuranceAbbreviationsData => ({
   Insurance_Abbreviations: [
-    { abbreviation: 'DOC', full_form: 'Date of Commencement', description: t('hub.startDateOfTheInsurance') },
-    { abbreviation: 'DLP', full_form: 'Date of Last Premium', description: t('hub.dateWhenTheLastPremium') },
-    { abbreviation: 'DOM', full_form: 'Date of Maturity', description: t('hub.dateWhenThePolicyMatures') },
-    { abbreviation: 'DOD', full_form: 'Date of Death', description: t('hub.dateOnWhichTheLife') },
-    { abbreviation: 'Maturity Date', full_form: '—', description: t('hub.dateWhenThePolicyTerm') },
-    { abbreviation: 'SA', full_form: 'Sum Assured', description: t('hub.guaranteedAmountPayableOnDeath') },
-    { abbreviation: 'PA', full_form: 'Proposer/Policyholder Address', description: t('hub.theAddressOfThePerson') },
-    { abbreviation: 'LA', full_form: 'Life Assured', description: t('hub.thePersonWhoseLife') },
-    { abbreviation: 'DOB', full_form: 'Date of Birth', description: t('hub.usedForAgeCalculation') },
-    { abbreviation: 'FUP', full_form: 'First Unpaid Premium', description: t('hub.theFirstMissedPremiumDate') },
-    { abbreviation: 'LUP', full_form: 'Last Unpaid Premium', description: t('hub.theFinalUnpaidPremiumBefore') },
-    { abbreviation: 'HPR', full_form: 'History of Premium Receipt', description: t('hub.recordOfPaidPremiums') },
-    { abbreviation: 'NAV', full_form: 'Net Asset Value', description: t('hub.usedInUlipsForFund') },
-    { abbreviation: 'ULIP', full_form: 'Unit Linked Insurance Plan', description: t('hub.aMixOfInsurance') },
-    { abbreviation: 'NACH', full_form: 'National Automated Clearing House', description: t('hub.systemForAutoDebitingPremiums') },
-    { abbreviation: 'NEFT', full_form: 'National Electronic Funds Transfer', description: t('hub.forDirectCreditOfClaim') },
-    { abbreviation: 'ECS', full_form: 'Electronic Clearing System', description: t('hub.usedForAutoPayment') },
-    { abbreviation: 'TPA', full_form: 'Third Party Administrator', description: t('hub.handlesClaimsInHealthInsurance') },
-    { abbreviation: 'GST', full_form: 'Goods and Services Tax', description: t('hub.taxLeviedOnInsurancePremiums') },
-    { abbreviation: 'IRDAI', full_form: 'Insurance Regulatory and Development Authority of India', description: t('hub.regulatoryBodyForInsurance') },
-    { abbreviation: 'TDS', full_form: 'Tax Deducted at Source', description: t('hub.taxDeductedOnCertainPayouts') },
-    { abbreviation: 'KYC', full_form: 'Know Your Customer', description: t('hub.verificationProcessOfIdentity') },
-    { abbreviation: 'PAN', full_form: 'Permanent Account Number', description: t('hub.usedForTaxAndFinancial') },
-    { abbreviation: 'GSV', full_form: 'Guaranteed Surrender Value', description: t('hub.theMinimumSurrenderValue') },
-    { abbreviation: 'SSV', full_form: 'Special Surrender Value', description: t('hub.aDiscretionarySurrenderValue') },
-    { abbreviation: 'WOP', full_form: 'Waiver of Premium', description: t('hub.aRiderThatWaivesFuture') },
-    { abbreviation: 'ADB', full_form: 'Accidental Death Benefit', description: t('hub.anAdditionalPayoutIfDeath') },
-    { abbreviation: 'UIN', full_form: 'Unique Identification Number', description: t('hub.theIrdaiIssuedNumber') },
-    { abbreviation: 'CKYC', full_form: 'Central KYC Registry', description: t('hub.aCentralizedSystemThatStores') },
+    { abbreviation: 'DOC', full_form: t('hub.ffDOC'), description: t('hub.startDateOfTheInsurance') },
+    { abbreviation: 'DLP', full_form: t('hub.ffDLP'), description: t('hub.dateWhenTheLastPremium') },
+    { abbreviation: 'DOM', full_form: t('hub.ffDOM'), description: t('hub.dateWhenThePolicyMatures') },
+    { abbreviation: 'DOD', full_form: t('hub.ffDOD'), description: t('hub.dateOnWhichTheLife') },
+    { abbreviation: 'Maturity Date', full_form: t('hub.ffMaturityDate'), description: t('hub.dateWhenThePolicyTerm') },
+    { abbreviation: 'SA', full_form: t('hub.ffSA'), description: t('hub.guaranteedAmountPayableOnDeath') },
+    { abbreviation: 'PA', full_form: t('hub.ffPA'), description: t('hub.theAddressOfThePerson') },
+    { abbreviation: 'LA', full_form: t('hub.ffLA'), description: t('hub.thePersonWhoseLife') },
+    { abbreviation: 'DOB', full_form: t('hub.ffDOB'), description: t('hub.usedForAgeCalculation') },
+    { abbreviation: 'FUP', full_form: t('hub.ffFUP'), description: t('hub.theFirstMissedPremiumDate') },
+    { abbreviation: 'LUP', full_form: t('hub.ffLUP'), description: t('hub.theFinalUnpaidPremiumBefore') },
+    { abbreviation: 'HPR', full_form: t('hub.ffHPR'), description: t('hub.recordOfPaidPremiums') },
+    { abbreviation: 'NAV', full_form: t('hub.ffNAV'), description: t('hub.usedInUlipsForFund') },
+    { abbreviation: 'ULIP', full_form: t('hub.ffULIP'), description: t('hub.aMixOfInsurance') },
+    { abbreviation: 'NACH', full_form: t('hub.ffNACH'), description: t('hub.systemForAutoDebitingPremiums') },
+    { abbreviation: 'NEFT', full_form: t('hub.ffNEFT'), description: t('hub.forDirectCreditOfClaim') },
+    { abbreviation: 'ECS', full_form: t('hub.ffECS'), description: t('hub.usedForAutoPayment') },
+    { abbreviation: 'TPA', full_form: t('hub.ffTPA'), description: t('hub.handlesClaimsInHealthInsurance') },
+    { abbreviation: 'GST', full_form: t('hub.ffGST'), description: t('hub.taxLeviedOnInsurancePremiums') },
+    { abbreviation: 'IRDAI', full_form: t('hub.ffIRDAI'), description: t('hub.regulatoryBodyForInsurance') },
+    { abbreviation: 'TDS', full_form: t('hub.ffTDS'), description: t('hub.taxDeductedOnCertainPayouts') },
+    { abbreviation: 'KYC', full_form: t('hub.ffKYC'), description: t('hub.verificationProcessOfIdentity') },
+    { abbreviation: 'PAN', full_form: t('hub.ffPAN'), description: t('hub.usedForTaxAndFinancial') },
+    { abbreviation: 'GSV', full_form: t('hub.ffGSV'), description: t('hub.theMinimumSurrenderValue') },
+    { abbreviation: 'SSV', full_form: t('hub.ffSSV'), description: t('hub.aDiscretionarySurrenderValue') },
+    { abbreviation: 'WOP', full_form: t('hub.ffWOP'), description: t('hub.aRiderThatWaivesFuture') },
+    { abbreviation: 'ADB', full_form: t('hub.ffADB'), description: t('hub.anAdditionalPayoutIfDeath') },
+    { abbreviation: 'UIN', full_form: t('hub.ffUIN'), description: t('hub.theIrdaiIssuedNumber') },
+    { abbreviation: 'CKYC', full_form: t('hub.ffCKYC'), description: t('hub.aCentralizedSystemThatStores') },
   ],
   Insurance_Internal_Codes: [
-    { abbreviation: 'PWB', full_form: 'Premium Waiver Benefit', description: '' },
-    { abbreviation: 'AB', full_form: 'Accidental Benefit', description: '' },
-    { abbreviation: 'DAB', full_form: 'Double Accident Benefit', description: '' },
-    { abbreviation: 'CIB', full_form: 'Critical Illness Benefit', description: '' },
-    { abbreviation: 'GT', full_form: 'Group Term Insurance', description: '' },
-    { abbreviation: 'SV', full_form: 'Surrender Value', description: '' },
-    { abbreviation: 'FV', full_form: 'Face Value', description: '' },
-    { abbreviation: 'Loan A/V', full_form: 'Loan Available', description: '' },
-    { abbreviation: 'RPR', full_form: 'Revival of Policy Receipt', description: '' },
-    { abbreviation: 'BRN', full_form: 'Branch Code', description: '' },
-    { abbreviation: 'AGT', full_form: 'Agent', description: '' },
-    { abbreviation: 'DO', full_form: 'Development Officer', description: '' },
-    { abbreviation: 'SRB', full_form: 'Simple Reversionary Bonus', description: t('hub.annualBonusDeclared') },
-    { abbreviation: 'FAB', full_form: 'Final Additional Bonus', description: t('hub.aOneTimeBonusPaid') },
-    { abbreviation: 'PPT', full_form: 'Premium Paying Term', description: t('hub.theNumberOfYearsOver') },
-    { abbreviation: 'PT', full_form: 'Policy Term', description: t('hub.theTotalDurationForWhich') },
+    { abbreviation: 'PWB', full_form: t('hub.ffPWB'), description: '' },
+    { abbreviation: 'AB', full_form: t('hub.ffAB'), description: '' },
+    { abbreviation: 'DAB', full_form: t('hub.ffDAB'), description: '' },
+    { abbreviation: 'CIB', full_form: t('hub.ffCIB'), description: '' },
+    { abbreviation: 'GT', full_form: t('hub.ffGT'), description: '' },
+    { abbreviation: 'SV', full_form: t('hub.ffSV'), description: '' },
+    { abbreviation: 'FV', full_form: t('hub.ffFV'), description: '' },
+    { abbreviation: 'Loan A/V', full_form: t('hub.ffLoanAV'), description: '' },
+    { abbreviation: 'RPR', full_form: t('hub.ffRPR'), description: '' },
+    { abbreviation: 'BRN', full_form: t('hub.ffBRN'), description: '' },
+    { abbreviation: 'AGT', full_form: t('hub.ffAGT'), description: '' },
+    { abbreviation: 'DO', full_form: t('hub.ffDO'), description: '' },
+    { abbreviation: 'SRB', full_form: t('hub.ffSRB'), description: t('hub.annualBonusDeclared') },
+    { abbreviation: 'FAB', full_form: t('hub.ffFAB'), description: t('hub.aOneTimeBonusPaid') },
+    { abbreviation: 'PPT', full_form: t('hub.ffPPT'), description: t('hub.theNumberOfYearsOver') },
+    { abbreviation: 'PT', full_form: t('hub.ffPT'), description: t('hub.theTotalDurationForWhich') },
   ],
   Private_Insurers: [
     { abbreviation: 'SBI Life', full_form: 'SBI Life Insurance', description: t('hub.privateLifeInsuranceCompany') },
@@ -66,20 +73,21 @@ const buildData = (t: TFunction): InsuranceAbbreviationsData => ({
     { abbreviation: 'Tata AIA', full_form: 'Tata AIA Life Insurance', description: t('hub.privateLifeInsuranceCompany') },
   ],
   Common_Policy_Terms: [
-    { abbreviation: 'Grace Period', full_form: '—', description: t('hub.theWindowAfterAMissed') },
-    { abbreviation: 'Free Look Period', full_form: '—', description: t('hub.aWindowCommonly15') },
-    { abbreviation: 'Paid-up Value', full_form: '—', description: t('hub.aReducedSumAssured') },
-    { abbreviation: 'Nomination', full_form: '—', description: t('hub.namingAPersonToReceive') },
-    { abbreviation: 'Assignment', full_form: '—', description: t('hub.legallyTransferringTheOwnershipRights') },
-    { abbreviation: 'Rider', full_form: '—', description: t('hub.anOptionalAddOnBenefit') },
-    { abbreviation: 'Lapse', full_form: '—', description: t('hub.whenAPolicyLosesIts') },
-    { abbreviation: 'Revival', full_form: '—', description: t('hub.reinstatingALapsedPolicy') },
-    { abbreviation: 'IDV', full_form: 'Insured Declared Value', description: t('hub.inMotorInsuranceTheCurrent') },
-    { abbreviation: 'NCB', full_form: 'No Claim Bonus', description: t('hub.aDiscountOnMotor') },
-    { abbreviation: 'Cashless Claim', full_form: '—', description: t('hub.aHealthInsuranceClaimSettled') },
-    { abbreviation: 'Waiting Period', full_form: '—', description: t('hub.aDefinedPeriodAfterPolicy') },
-    { abbreviation: 'Family Floater', full_form: '—', description: t('hub.aSingleHealthInsuranceSum') },
+    { abbreviation: 'Grace Period', full_form: t('hub.ffGracePeriod'), description: t('hub.theWindowAfterAMissed') },
+    { abbreviation: 'Free Look Period', full_form: t('hub.ffFreeLookPeriod'), description: t('hub.aWindowCommonly15') },
+    { abbreviation: 'Paid-up Value', full_form: t('hub.ffPaidUpValue'), description: t('hub.aReducedSumAssured') },
+    { abbreviation: 'Nomination', full_form: t('hub.ffNomination'), description: t('hub.namingAPersonToReceive') },
+    { abbreviation: 'Assignment', full_form: t('hub.ffAssignment'), description: t('hub.legallyTransferringTheOwnershipRights') },
+    { abbreviation: 'Rider', full_form: t('hub.ffRider'), description: t('hub.anOptionalAddOnBenefit') },
+    { abbreviation: 'Lapse', full_form: t('hub.ffLapse'), description: t('hub.whenAPolicyLosesIts') },
+    { abbreviation: 'Revival', full_form: t('hub.ffRevival'), description: t('hub.reinstatingALapsedPolicy') },
+    { abbreviation: 'IDV', full_form: t('hub.ffIDV'), description: t('hub.inMotorInsuranceTheCurrent') },
+    { abbreviation: 'NCB', full_form: t('hub.ffNCB'), description: t('hub.aDiscountOnMotor') },
+    { abbreviation: 'Cashless Claim', full_form: t('hub.ffCashlessClaim'), description: t('hub.aHealthInsuranceClaimSettled') },
+    { abbreviation: 'Waiting Period', full_form: t('hub.ffWaitingPeriod'), description: t('hub.aDefinedPeriodAfterPolicy') },
+    { abbreviation: 'Family Floater', full_form: t('hub.ffFamilyFloater'), description: t('hub.aSingleHealthInsuranceSum') },
   ],
+  ...buildGlossarySections(t),
 });
 
 const buildSectionMeta = (t: TFunction): Record<keyof InsuranceAbbreviationsData, { title: string; accent: string; bg: string }> => ({
@@ -87,11 +95,26 @@ const buildSectionMeta = (t: TFunction): Record<keyof InsuranceAbbreviationsData
   Insurance_Internal_Codes:  { title: t('hub.insuranceInternalCodes'),        accent: 'text-violet-700', bg: 'bg-violet-50' },
   Private_Insurers:    { title: t('hub.privateInsurers'),          accent: 'text-emerald-700',bg: 'bg-emerald-50' },
   Common_Policy_Terms: { title: t('hub.commonPolicyTerms'),       accent: 'text-amber-700',  bg: 'bg-amber-50' },
+  Insurer_Terms:  { title: t('hub.insurerSpecificPolicyTerms'), accent: 'text-rose-700',   bg: 'bg-rose-50' },
+  Product_Terms:  { title: t('hub.productTermsLicPrivate'),     accent: 'text-cyan-700',   bg: 'bg-cyan-50' },
+  Health_Terms:   { title: t('hub.healthInsuranceTerms'),       accent: 'text-teal-700',   bg: 'bg-teal-50' },
+  Motor_Terms:    { title: t('hub.motorInsuranceTerms'),        accent: 'text-orange-700', bg: 'bg-orange-50' },
+  Claim_Terms:    { title: t('hub.claimRelatedTerms'),          accent: 'text-indigo-700', bg: 'bg-indigo-50' },
 });
 
+// Order in which sections are searched and rendered (existing four first, then the verified ones).
+const SECTION_KEYS: (keyof InsuranceAbbreviationsData)[] = [
+  'Insurance_Abbreviations', 'Insurance_Internal_Codes', 'Private_Insurers', 'Common_Policy_Terms',
+  'Insurer_Terms', 'Product_Terms', 'Health_Terms', 'Motor_Terms', 'Claim_Terms',
+];
+const NEW_SECTION_KEYS = SECTION_KEYS.slice(4);
+
 const Section = ({
-  id, title, accent, bg, items,
-}: { id: string; title: string; accent: string; bg: string; items: AbbreviationItem[] }) => {
+  id, title, accent, bg, items, nameById, onJump, highlightId,
+}: {
+  id: string; title: string; accent: string; bg: string; items: AbbreviationItem[];
+  nameById: Record<string, string>; onJump: (id: string) => void; highlightId: string | null;
+}) => {
   if (items.length === 0) return null;
   return (
     <div id={id} className="mb-12 scroll-mt-20">
@@ -101,10 +124,13 @@ const Section = ({
         <span className="text-xs font-normal text-muted-foreground">({items.length})</span>
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {items.map((item, index) => (
+        {items.map((item, index) => {
+          const anchor = item.id ?? slugify(item.abbreviation);
+          return (
           <div
             key={index}
-            className="bg-background border border-border rounded-xl p-4 hover:shadow-md hover:border-primary/30 transition-all"
+            id={termAnchor(anchor)}
+            className={`bg-background border border-border rounded-xl p-4 hover:shadow-md hover:border-primary/30 transition-all scroll-mt-24 ${highlightId === anchor ? 'ring-2 ring-primary/60 border-primary/40' : ''}`}
           >
             <div className="flex items-start justify-between gap-2 mb-1.5">
               <h3 className={`font-semibold ${accent}`}>{item.abbreviation}</h3>
@@ -118,41 +144,75 @@ const Section = ({
             {item.description && (
               <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{item.description}</p>
             )}
+            <HubTermFooter item={item} nameById={nameById} onJump={onJump} />
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 };
 
 const LicInfoHub: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const data = useMemo(() => buildData(t), [t]);
   const sectionMeta = useMemo(() => buildSectionMeta(t), [t]);
   const [query, setQuery] = useState("");
+  const articles = useMemo(() => buildArticles(t), [t]);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  const [openArticle, setOpenArticle] = useState<string | null>(null);
 
+  const nameById = useMemo(() => {
+    const m: Record<string, string> = {};
+    SECTION_KEYS.forEach((k) => data[k].forEach((i) => { m[i.id ?? slugify(i.abbreviation)] = i.abbreviation; }));
+    return m;
+  }, [data]);
+
+  const q = query.trim().toLowerCase();
   const filtered = useMemo<InsuranceAbbreviationsData>(() => {
-    if (!query.trim()) return data;
-    const q = query.trim().toLowerCase();
+    if (!q) return data;
     const match = (item: AbbreviationItem) =>
       item.abbreviation.toLowerCase().includes(q) ||
       item.full_form.toLowerCase().includes(q) ||
       item.description.toLowerCase().includes(q);
 
-    return {
-      Insurance_Abbreviations: data.Insurance_Abbreviations.filter(match),
-      Insurance_Internal_Codes: data.Insurance_Internal_Codes.filter(match),
-      Private_Insurers: data.Private_Insurers.filter(match),
-      Common_Policy_Terms: data.Common_Policy_Terms.filter(match),
-    };
-  }, [query]);
+    const out = {} as InsuranceAbbreviationsData;
+    SECTION_KEYS.forEach((k) => { out[k] = data[k].filter(match); });
+    return out;
+  }, [data, q]);
 
-  const totalResults =
-    filtered.Insurance_Abbreviations.length + filtered.Insurance_Internal_Codes.length +
-    filtered.Private_Insurers.length + filtered.Common_Policy_Terms.length;
-  const totalAll =
-    data.Insurance_Abbreviations.length + data.Insurance_Internal_Codes.length +
-    data.Private_Insurers.length + data.Common_Policy_Terms.length;
+  const filteredArticles = useMemo(() => {
+    if (!q) return articles;
+    return articles.filter((a) =>
+      [a.title, a.summary, ...a.blocks.flatMap((b) => (b.kind === 'ul' ? b.items : b.kind === 'ex' ? [b.title, ...b.paras] : [b.text]))]
+        .some((txt) => txt.toLowerCase().includes(q)));
+  }, [articles, q]);
+
+  const totalResults = SECTION_KEYS.reduce((n, k) => n + filtered[k].length, 0) + filteredArticles.length;
+  const totalAll = SECTION_KEYS.reduce((n, k) => n + data[k].length, 0) + articles.length;
+
+  // Jump to a related glossary entry: clear any search so the target is rendered, scroll to it and flash it.
+  const jumpToTerm = useCallback((id: string) => {
+    setQuery("");
+    setHighlightId(id);
+    window.history.replaceState(null, "", `#${termAnchor(id)}`);
+  }, []);
+  useEffect(() => {
+    if (!highlightId) return;
+    const el = document.getElementById(termAnchor(highlightId));
+    if (el) {
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+    const timer = window.setTimeout(() => setHighlightId(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [highlightId]);
+  // Shared links such as /policy-niketan-info-hub#term-idv or #article-… land on their target.
+  useEffect(() => {
+    const h = window.location.hash;
+    if (h.startsWith("#term-")) setHighlightId(h.slice("#term-".length));
+    else if (h.startsWith("#article-")) setOpenArticle(h.slice("#article-".length));
+  }, []);
 
   // This page is a searchable glossary (term → full form → definition),
   // not Q&A content, so FAQPage schema would misrepresent it to Google
@@ -163,17 +223,25 @@ const LicInfoHub: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
     name: "Policy Niketan Info Hub — Insurance Abbreviations & Terms Glossary",
+    inLanguage: language,
     description: t('hub.glossaryOfInsuranceAbbreviationsInternal'),
-    hasDefinedTerm: [
-      ...data.Insurance_Abbreviations,
-      ...data.Insurance_Internal_Codes,
-      ...data.Private_Insurers,
-      ...data.Common_Policy_Terms,
-    ].map(item => ({
+    hasDefinedTerm: SECTION_KEYS.flatMap((k) => data[k]).map(item => ({
       "@type": "DefinedTerm",
       name: item.abbreviation,
       alternateName: item.full_form !== "—" ? item.full_form : undefined,
       description: item.description || undefined,
+      url: absoluteUrl(`/policy-niketan-info-hub#${termAnchor(item.id ?? slugify(item.abbreviation))}`, language, siteConfig.productionUrl),
+    })),
+    // In-depth articles, each with its review date and the documents it cites.
+    hasPart: articles.map((a) => ({
+      "@type": "Article",
+      headline: a.title,
+      description: a.summary,
+      url: absoluteUrl(`/policy-niketan-info-hub#article-${a.id}`, language, siteConfig.productionUrl),
+      inLanguage: language,
+      dateModified: a.reviewed,
+      publisher: { "@type": "Organization", name: siteConfig.title },
+      citation: a.sources.map((id) => ({ "@type": "CreativeWork", name: HUB_SOURCES[id].label, url: HUB_SOURCES[id].url })),
     })),
   };
 
@@ -202,6 +270,14 @@ const LicInfoHub: React.FC = () => {
             </div>
           </div>
 
+          <div className="mb-5 flex gap-2.5 rounded-xl border border-border bg-background p-3 text-xs text-muted-foreground" role="note">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-primary" aria-hidden="true" />
+            <div className="leading-relaxed">
+              <p className="font-medium text-form-header mb-0.5">{t('hub.howToReadThisPage')}</p>
+              <p>{t('hub.howToReadThisPageBody')}</p>
+            </div>
+          </div>
+
           <div className="relative max-w-md mb-4">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
@@ -221,7 +297,7 @@ const LicInfoHub: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap gap-2 mb-8">
-            {(Object.keys(sectionMeta) as (keyof InsuranceAbbreviationsData)[]).map((key) => (
+            {SECTION_KEYS.map((key) => (
               <a
                 key={key}
                 href={`#${key}`}
@@ -230,6 +306,12 @@ const LicInfoHub: React.FC = () => {
                 {sectionMeta[key].title}
               </a>
             ))}
+            <a
+              href="#Articles"
+              className="text-xs font-medium text-primary bg-primary/10 px-3 py-1.5 rounded-full hover:opacity-80 transition-opacity"
+            >
+              {t('hub.inDepthArticles')}
+            </a>
           </div>
 
           {query && (
@@ -244,10 +326,14 @@ const LicInfoHub: React.FC = () => {
             </p>
           ) : (
             <>
-              <Section id="Insurance_Abbreviations" title={sectionMeta.Insurance_Abbreviations.title} accent={sectionMeta.Insurance_Abbreviations.accent} bg={sectionMeta.Insurance_Abbreviations.bg} items={filtered.Insurance_Abbreviations} />
-              <Section id="Insurance_Internal_Codes" title={sectionMeta.Insurance_Internal_Codes.title} accent={sectionMeta.Insurance_Internal_Codes.accent} bg={sectionMeta.Insurance_Internal_Codes.bg} items={filtered.Insurance_Internal_Codes} />
-              <Section id="Private_Insurers" title={sectionMeta.Private_Insurers.title} accent={sectionMeta.Private_Insurers.accent} bg={sectionMeta.Private_Insurers.bg} items={filtered.Private_Insurers} />
-              <Section id="Common_Policy_Terms" title={sectionMeta.Common_Policy_Terms.title} accent={sectionMeta.Common_Policy_Terms.accent} bg={sectionMeta.Common_Policy_Terms.bg} items={filtered.Common_Policy_Terms} />
+              <Section id="Insurance_Abbreviations" title={sectionMeta.Insurance_Abbreviations.title} accent={sectionMeta.Insurance_Abbreviations.accent} bg={sectionMeta.Insurance_Abbreviations.bg} items={filtered.Insurance_Abbreviations} nameById={nameById} onJump={jumpToTerm} highlightId={highlightId} />
+              <Section id="Insurance_Internal_Codes" title={sectionMeta.Insurance_Internal_Codes.title} accent={sectionMeta.Insurance_Internal_Codes.accent} bg={sectionMeta.Insurance_Internal_Codes.bg} items={filtered.Insurance_Internal_Codes} nameById={nameById} onJump={jumpToTerm} highlightId={highlightId} />
+              <Section id="Private_Insurers" title={sectionMeta.Private_Insurers.title} accent={sectionMeta.Private_Insurers.accent} bg={sectionMeta.Private_Insurers.bg} items={filtered.Private_Insurers} nameById={nameById} onJump={jumpToTerm} highlightId={highlightId} />
+              <Section id="Common_Policy_Terms" title={sectionMeta.Common_Policy_Terms.title} accent={sectionMeta.Common_Policy_Terms.accent} bg={sectionMeta.Common_Policy_Terms.bg} items={filtered.Common_Policy_Terms} nameById={nameById} onJump={jumpToTerm} highlightId={highlightId} />
+              {NEW_SECTION_KEYS.map((key) => (
+                <Section key={key} id={key} title={sectionMeta[key].title} accent={sectionMeta[key].accent} bg={sectionMeta[key].bg} items={filtered[key]} nameById={nameById} onJump={jumpToTerm} highlightId={highlightId} />
+              ))}
+              <HubArticles articles={filteredArticles} title={t('hub.inDepthArticles')} nameById={nameById} onJump={jumpToTerm} openId={openArticle} forceOpen={!!q} />
             </>
           )}
         </div>

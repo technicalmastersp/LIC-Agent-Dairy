@@ -3,7 +3,7 @@ import { makeInsuranceText } from "@/i18n/insuranceText";
 import axios from "axios";
 import { useForm } from "react-hook-form";
 import { i18nZodResolver as zodResolver } from "@/i18n/zodResolver";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/i18n/router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

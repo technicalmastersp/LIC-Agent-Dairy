@@ -31,6 +31,16 @@
       "permanent": true
     },
     {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
       "source": "/lic-info-hub",
       "destination": "/policy-niketan-info-hub",
       "permanent": true

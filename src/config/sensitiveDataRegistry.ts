@@ -144,6 +144,7 @@ export const SENSITIVE_FIELDS = {
     label: "Email address", category: "contact", style: "email",
     why: "Direct contact detail and login identifier.",
     surfaces: [
+      "components/ContactActionModal.tsx",
       "components/RecordDetailsModal.tsx",
       "pages/HelpSupport.tsx",
       "pages/Profile.tsx",

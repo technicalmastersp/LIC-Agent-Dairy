@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import { Mail, MapPin, Globe, Compass, Link2, Sparkles, Building2, Calculator, Phone, Linkedin } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { isAuthenticated } from "@/utils/auth";
@@ -44,8 +44,8 @@ const Footer = () => {
         { label: t("nav.home"), to: "/" },
         { label: t("nav.login"), to: "/login" },
         { label: t("nav.signupFree"), to: "/signup" },
-        { label: ("Help & Support"), to: "/help-support" },
-        { label: ("Contact Us"), to: "/contact" }
+        { label: t("common.helpSupport"), to: "/help-support" },
+        { label: t("nav.contactUs"), to: "/contact" }
       ];
 
   const otherLinks: FooterLink[] = [
@@ -55,8 +55,8 @@ const Footer = () => {
           { label: t("nav.ourPlans"), to: "/our-plans" },
           { label: t("nav.bestInfoHub"), to: "/policy-niketan-info-hub" },
           { label: t("nav.aboutUs"), to: "/about" },
-          { label: ("Help & Support"), to: "/help-support" },
-          { label: ("Contact Us"), to: "/contact" },
+          { label: t("common.helpSupport"), to: "/help-support" },
+          { label: t("nav.contactUs"), to: "/contact" },
         ]
       : [
           { label: t("nav.ourPlans"), to: "/our-plans" },

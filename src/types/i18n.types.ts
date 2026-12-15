@@ -43,4 +43,11 @@ export interface LanguageContextType {
    * ids/enums instead of casting to TranslationKey.
    */
   tOr: (key: string, fallback: string, params?: TranslateParams) => string;
+  /**
+   * Puts an in-app absolute path into the current language's URL space
+   * ("/about" -> "/hi/about" in Hindi; unchanged in English). Identity when the app is not
+   * URL-routed (no router above the provider). Used by the localized router wrappers in
+   * src/i18n/router.tsx — components normally never call it directly.
+   */
+  localizePath: (to: string) => string;
 }

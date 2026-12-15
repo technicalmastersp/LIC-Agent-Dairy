@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/router";
 import SEO from "@/components/SEO";
 import {
   Cake, TrendingUp, Receipt, Home, ShieldCheck, LineChart, ArrowRight, Banknote, Landmark, PiggyBank,

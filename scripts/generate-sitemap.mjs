@@ -10,6 +10,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PUBLIC_ROUTES } from "./publicRoutes.mjs";
+import { hreflangAlternates, routeLanguages, routePathFor } from "./i18nRouting.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE  = path.join(__dirname, "..", "public", "sitemap.xml");
@@ -27,21 +28,38 @@ function escapeXml(value) {
 }
 
 async function generateSitemap() {
-  const urlEntries = PUBLIC_ROUTES.map(({ path: routePath, lastmod, changefreq, priority }) => `
+  // One <url> per route PER LANGUAGE (English unprefixed, others under /<code>/), each carrying the
+  // full hreflang cluster — Google's recommended sitemap form for multilingual sites. English
+  // entries come first and keep exactly the URLs they always had.
+  const entries = [];
+  for (const lang of [...new Set(PUBLIC_ROUTES.flatMap(routeLanguages))]) {
+    for (const route of PUBLIC_ROUTES) {
+      if (routeLanguages(route).includes(lang)) entries.push({ route, lang });
+    }
+  }
+
+  const urlEntries = entries.map(({ route, lang }) => {
+    const { lastmod, changefreq, priority } = route;
+    const alternates = hreflangAlternates(route, BASE_URL)
+      .map((a) => `
+    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}" />`)
+      .join("");
+    return `
   <url>
-    <loc>${escapeXml(BASE_URL + routePath)}</loc>${lastmod ? `
+    <loc>${escapeXml(BASE_URL + routePathFor(route, lang))}</loc>${lastmod ? `
     <lastmod>${lastmod}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
-    <priority>${priority.toFixed(1)}</priority>
-  </url>`).join("");
+    <priority>${priority.toFixed(1)}</priority>${alternates}
+  </url>`;
+  }).join("");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urlEntries}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urlEntries}
 </urlset>
 `;
 
   await fs.writeFile(OUT_FILE, xml, "utf8");
-  console.log(`[sitemap] Wrote ${PUBLIC_ROUTES.length} URLs → ${path.relative(process.cwd(), OUT_FILE)}`);
+  console.log(`[sitemap] Wrote ${entries.length} URLs (${PUBLIC_ROUTES.length} routes x languages) → ${path.relative(process.cwd(), OUT_FILE)}`);
 }
 
 generateSitemap().catch((err) => {

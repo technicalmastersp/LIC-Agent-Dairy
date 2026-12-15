@@ -43,6 +43,24 @@ Disallow: /forgot-password
 Disallow: /verify-email
 Disallow: /referral-program
 Disallow: /api/
+# Same private routes under each non-default language prefix (English stays unprefixed).
+Disallow: /hi/home
+Disallow: /hi/add-record
+Disallow: /hi/import-records
+Disallow: /hi/view-records
+Disallow: /hi/view-due-policies
+Disallow: /hi/view-upcoming-due
+Disallow: /hi/view-missed-payments
+Disallow: /hi/profile
+Disallow: /hi/change-password
+Disallow: /hi/my-activity
+Disallow: /hi/sessions
+Disallow: /hi/notification-preferences
+Disallow: /hi/admin
+Disallow: /hi/admin/*
+Disallow: /hi/forgot-password
+Disallow: /hi/verify-email
+Disallow: /hi/referral-program
 Allow: /
 
 User-agent: Twitterbot

@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "@/i18n/router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Compass, ArrowLeft, Home } from "lucide-react";

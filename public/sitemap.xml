@@ -1,94 +1,139 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://policyniketan.com/</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/" />
   </url>
   <url>
     <loc>https://policyniketan.com/about</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/about" />
   </url>
   <url>
     <loc>https://policyniketan.com/our-plans</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/our-plans" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/our-plans" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/our-plans" />
   </url>
   <url>
     <loc>https://policyniketan.com/policy-niketan-info-hub</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/policy-niketan-info-hub" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/policy-niketan-info-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/policy-niketan-info-hub" />
   </url>
   <url>
     <loc>https://policyniketan.com/help-support</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/help-support" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/help-support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/help-support" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/age-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/age-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/sip-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/sip-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/sip-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/sip-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/lumpsum-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/lumpsum-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/lumpsum-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/lumpsum-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/rd-calculator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/rd-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/rd-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/rd-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/fd-calculator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/fd-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/fd-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/fd-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/income-tax-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/income-tax-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/income-tax-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/income-tax-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/home-loan-emi-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/home-loan-emi-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/home-loan-emi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/home-loan-emi-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/term-insurance-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/term-insurance-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/term-insurance-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/term-insurance-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/tools/inflation-calculator</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/inflation-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/inflation-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/inflation-calculator" />
   </url>
   <url>
     <loc>https://policyniketan.com/privacy-policy</loc>
@@ -113,17 +158,188 @@
     <lastmod>2026-10-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/contact" />
   </url>
   <url>
     <loc>https://policyniketan.com/login</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/login" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/login" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/login" />
   </url>
   <url>
     <loc>https://policyniketan.com/signup</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/signup" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/signup" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/signup" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/about</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/about" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/our-plans</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/our-plans" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/our-plans" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/our-plans" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/policy-niketan-info-hub</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/policy-niketan-info-hub" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/policy-niketan-info-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/policy-niketan-info-hub" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/help-support</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/help-support" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/help-support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/help-support" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/age-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/age-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/age-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/sip-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/sip-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/sip-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/sip-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/lumpsum-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/lumpsum-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/lumpsum-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/lumpsum-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/rd-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/rd-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/rd-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/rd-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/fd-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/fd-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/fd-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/fd-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/income-tax-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/income-tax-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/income-tax-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/income-tax-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/home-loan-emi-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/home-loan-emi-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/home-loan-emi-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/home-loan-emi-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/term-insurance-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/term-insurance-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/term-insurance-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/term-insurance-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/tools/inflation-calculator</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/tools/inflation-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/tools/inflation-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/tools/inflation-calculator" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/contact</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/contact" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/login</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/login" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/login" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/login" />
+  </url>
+  <url>
+    <loc>https://policyniketan.com/hi/signup</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://policyniketan.com/signup" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://policyniketan.com/hi/signup" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://policyniketan.com/signup" />
   </url>
 </urlset>
